@@ -1,0 +1,13 @@
+Phase 1: Global Configuration (Completed) — git config, line endings (CRLF/LF), init.defaultBranch, pull.rebase, fetch.prune.
+
+Phase 2: Clean Slate & Repository Setup (Current) — Deleting the old local folder on D:, git clone vs. git init, git remote, and inspecting .git.
+
+Phase 3: The Daily Core Loop — Working directory vs. Staging area vs. Repository (git status, git add, git diff, git commit, git push, git pull).
+
+Phase 4: Branching & Merging — Creating, switching, listing, tracking, merging, and deleting branches (git switch, git branch, git merge), plus resolving a real merge conflict in CLI.
+
+Phase 5: Stashing & Undoing Mistakes — Shelving unfinished work (git stash), discarding edits (git restore), unstaging, git commit --amend, git reset, and git revert.
+
+Phase 6: History Inspection & Rebase — Reading terminal commit graphs (git log), git show, git blame, git cherry-pick, and linear history with git rebase.
+
+Phase 7: Recovery & Power Shortcuts — Saving "lost" commits with git reflog, cleaning untracked files (git clean), .gitignore, and custom CLI aliases.

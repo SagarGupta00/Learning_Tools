@@ -1,0 +1,93 @@
+All web services are APIs, but not all APIs are web services
+
+API stands for Application Programming Interface.
+Think of an API as a communication mechanism that allows two software applications to interact with each other.
+Client sends a request.
+API receives the request.
+Backend processes the request.
+Backend interacts with databases or other services if necessary.
+API returns a response.
+Client displays the result.
+
+1.REST API (Representational State Transfer)
+- Uses HTTP/HTTPS.
+- Commonly exchanges JSON.
+- Stateless communication.
+
+2. SOAP API (Simple Object Access Protocol)
+- Protocol for exchanging structured messages.
+- Uses XML.
+- Commonly uses HTTP, but can use other transports such as SMTP, JMS, TCP, UDP, FTP, and Message Queues (MQ) because SOAP is transport-protocol independent
+- Supports formal contracts through WSDL.
+Common in enterprise and legacy banking systems.
+
+3. GraphQL API
+- Query language for APIs and execution runtime.
+- Client requests exactly the fields it needs.
+- Supports queries, mutations.
+- For different different data like (Customer name, Account number, Account balance, Last five transactions) 
+we need different different endpoints in REST API, but in GraphQL we only need one
+e.g. -> query { customer(id: 101) { name account { accountNumber balance transactions(limit: 5) { amount date } } } }
+
+4. gRPC API
+- Google Remote Procedure Call framework.
+- Commonly uses HTTP/2 for Communication transport, Protocol Buffers for Data serialization and .proto file to Define services and message structures.
+Popular in microservices communication.
+It is an ultra-fast framework that lets one backend service call a function on another server as if it were local code.
+e.g. -> Swiggy the app hits one main gateway Behind the scenes, that gateway checks Restaurant Menu, Delivery Partner Location, 
+Dynamic Pricing etc simultaneously all services exchange data in a few milliseconds.
+
+5. WebSocket API
+- Enables two-way communication.
+- Connection remains open.
+- Both client and server can send messages.
+- Useful for live chat, notifications and trading applications.
+e.g. -> WhatsApp uses WebSockets for browser-based clients like WhatsApp Web, Live chat applications. Multiplayer games. Stock market price updates. 
+
+6. MQTT (Message Queuing Telemetry Transport)
+- Lightweight messaging protocol.
+- Uses Publisher, Subscriber and Broker.
+- Uses a publish/subscribe architecture.
+- Commonly used in IoT devices and connected systems.
+Unlike standard web APIs (like REST/HTTP) where devices constantly ask a server "Do you have new data?", 
+MQTT pushes messages instantly to devices only when new events happen. 
+e.g. -> Apps (Uber/Ola): driver's phone publishes GPS coordinates every few seconds, app subscribes to move the car icon smoothly on your map.
+
+7. Webhooks ("Reverse APIs")
+- Event-driven HTTP callbacks.
+- Server sends a request when an event occurs.
+- Avoids continuous polling.
+- Used in payment notifications, GitHub code pushes.
+
+HTTPS uses TLS (Transport Layer Security) to protect the communication.
+TLS provides three major security properties:
+1. Encryption 2. Authentication 3. Integrity: Encrypt, Identitfy user, detect unauthorized modification of data.
+Step 1: Client sends connection request
+Client starts a TLS handshake with the server.
+Step 2: Server provides its certificate
+Client verifies the certificate and server identity.
+Step 3: Secure session established
+Both sides establish shared encryption keys.
+Step 4: Encrypted API communication
+HTTP requests and responses travel through the secure TLS connection.
+HTTP's default port is 80.
+HTTPS's default port is 443.
+HTTPS protects data in transit, not data stored on the server.
+HTTPS does not automatically mean the API has proper authentication or authorization.
+TLS is the successor to SSL.
+Secure Sockets Layer (SSL) is an older cryptographic protocol relies on older algorithms with known vulnerabilities (such as POODLE and BEAST). 
+While Transport Layer Security (TLS) is its modern successor uses stronger encryption. removes weak ciphers.
+SSL uses basic Message Authentication Codes MAC (Message Authentication Code) whereas TLS uses HMAC (Hash-based Message Authentication Code)
+and TLS 1.3 uses AEAD (Authenticated Encryption with Associated Data)
+How AEAD improves on HMAC: Previously, protocols had to run encryption and HMAC as two separate steps. 
+Getting the order wrong (like encrypting first, then applying a MAC) led to major security bugs in older TLS versions. 
+AEAD handles both at once safely, runs much faster, and also protects unencrypted metadata—known as Associated Data 
+(like packet headers or routing info)—from being altered.
+
+REST		Request information or perform an operation on a resource.
+SOAP		Exchange structured XML messages under a formal protocol.
+GraphQL		Request exactly the data fields you need.
+gRPC		Call a remote method on another service.
+WebSocket	Keep a connection open for continuous two-way communication.
+MQTT		Publish and subscribe to messages through a broker.
+Webhooks	Notify another application when an event occurs.
